@@ -23,4 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('insert_Topic/',insert_Topic,name='insert_Topic'),
     path('insert_Webpage/',insert_Webpage,name=' insert_Webpage'),
+    path('insert_Acessrecord/',insert_Acessrecord,name='insert_Acessrecord'),
+    path('display_topic/',display_topic,name='display_topic'),
+    path('display_webpage/',display_webpage,name='display_webpage'),
 ]
