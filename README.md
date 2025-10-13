@@ -17,7 +17,7 @@ Django naturally follows this architecture through its **Models, Views, and Temp
 
 ---
 
-## 📖 About the Project  
+##  About the Project  
 
 - The project defines three database tables: **Topic**, **Webpage**, and **AccessRecord**.  
 - These tables are linked using **Foreign Keys**, which represent real-world relationships:  
