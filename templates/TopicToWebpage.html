@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+        <h1>TopicToWebpage</h1>
+        <table>
+            <tr>
+                <th>Topicname</th>
+                <th>Topic_name</th>
+                <th>name</th>
+                <th>url</th>
+            </tr>
+            {% for TWO in QLTWO %}
+            <tr>
+                <td>{{ TWO.topic_name }}</td>
+                <td>{{ TWO.topic_name.name }}</td>
+                <td>{{ TWO.topic_name.url }}</td>
+                <td>{{ TWO.topic_name.topic_name }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </center>
+</body>
+</html>
