@@ -108,3 +108,34 @@ def TopicToWebpage(request):
     QLTWO=Topic.objects.all().select_related('topic_name')
     d={'QLTWO':QLTWO}
     return render(request,'TopicToWebpage.html',d)
+def update_webpage(request):
+    Webpage.objects.filter(name='msd').update(url='https://ms dhoni.in')
+    Webpage.objects.filter(topic_name='Cricket').update(url='https:Cricket.com')
+    Webpage.objects.filter(name='ramya').update(url='https://ms dhoni.in')
+    # Webpage.objects.filter(topic_namename='Football').update(url='https://ms dhoni.in')
+    Webpage.objects.update_or_create(name='abcd',defaults={'url':'https:abcdef.in'})
+    # Webpage.objects.update_or_create(name='Cricket',defaults={'url':'https:Cricket.in'})
+    # Webpage.objects.update_or_create(name='ramya',defaults={'url':'https:abcdef.in'})
+    CTO=Topic.objects.get(topic_name='Cricket')
+    BTO=Topic.objects.get(topic_name='Boxing')
+    Webpage.objects.update_or_create(name='ramya',defaults={'topic_name':CTO})
+    Webpage.objects.update_or_create(name='abcd',defaults={'topic_name':BTO})
+
+
+    QLWO=Webpage.objects.all()
+    d={'QLWO':QLWO}
+    return render(request,'display_webpage.html',d)
+def delete_webpages(request):
+    Webpage.objects.filter(name='ramya').delete()
+    Webpage.objects.filter(name='hardhik').delete()
+    Webpage.objects.filter(url='https:Cricket.com').delete()
+    Webpage.objects.filter(name='abcd').delete()
+    Webpage.objects.filter(name='efg').delete()
+
+    QLWO=Webpage.objects.all()
+    d={'QLWO':QLWO}
+    return render(request,'display_webpage.html',d)
+
+def wish(request,n):
+    return HttpResponse(f'hello,{n} Good morning ')
+
